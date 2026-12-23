@@ -1,0 +1,11 @@
+
+{
+  "name": "Elmaamon Bank Demo",
+  "short_name": "Elmaamon",
+  "description": "A demo banking simulator",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#171717",
+  "theme_color": "#171717",
+  "orientation": "portrait"
+}
