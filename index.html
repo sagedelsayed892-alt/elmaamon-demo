@@ -1,0 +1,199 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Elmaamon Bank Demo</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#171717">
+
+<style>
+body {
+  background: #171717;
+  color: white;
+  font-family: Arial;
+  text-align: center;
+  padding: 30px 10px;
+}
+
+.scene {
+  perspective: 1000px;
+  max-width: 350px;
+  height: 220px;
+  margin: 50px auto 30px;
+}
+
+.card {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.8s;
+}
+
+.card.flipped {
+  transform: rotateY(180deg);
+}
+
+.face {
+  position: absolute;
+  inset: 0;
+  padding: 22px;
+  box-sizing: border-box;
+  border-radius: 18px;
+  border: 1px solid #c9a44c;
+  background: linear-gradient(135deg, #080808, #34302a);
+  backface-visibility: hidden;
+  text-align: left;
+}
+
+.bank {
+  color: #e4c36d;
+  font-size: 27px;
+  font-weight: bold;
+}
+
+.bank small {
+  display: block;
+  font-size: 13px;
+  letter-spacing: 5px;
+  margin-top: 3px;
+}
+
+.chip {
+  width: 43px;
+  height: 32px;
+  background: linear-gradient(135deg, #f4df9b, #a77b24);
+  border-radius: 7px;
+  margin-top: 15px;
+}
+
+.number {
+  color: #e4c36d;
+  margin-top: 14px;
+  letter-spacing: 2px;
+  font-size: 17px;
+}
+
+.name {
+  margin-top: 10px;
+  font-size: 14px;
+}
+
+.expiry {
+  color: #e4c36d;
+  font-size: 11px;
+  margin-top: 7px;
+}
+
+.back {
+  transform: rotateY(180deg);
+}
+
+.stripe {
+  height: 42px;
+  background: #080808;
+  margin: 8px -22px 20px;
+}
+
+.signature {
+  background: #d7c18a;
+  color: #222;
+  padding: 10px;
+  width: 65%;
+  font-size: 12px;
+}
+
+.cvv {
+  color: #e4c36d;
+  margin-top: 15px;
+  font-size: 14px;
+}
+
+.demo {
+  color: #e4c36d;
+  font-size: 10px;
+  margin-top: 10px;
+}
+
+button {
+  background: #c9a44c;
+  color: #111;
+  border: none;
+  border-radius: 8px;
+  padding: 13px 25px;
+  font-weight: bold;
+  font-size: 15px;
+}
+</style>
+</head>
+
+<body>
+
+<h2>Elmaamon Bank Card</h2>
+
+<div class="scene">
+  <div class="card" id="card">
+
+    <div class="face front">
+      <div class="bank">
+        Elmaamon
+        <small>BANK</small>
+      </div>
+
+      <div class="chip"></div>
+
+      <div class="number">
+        0000 0000 0000 0000
+      </div>
+
+      <div class="name">
+        SAGED ELSAYED ALI
+      </div>
+
+      <div class="expiry">
+        EXPIRES 03/31
+      </div>
+
+      <div class="demo">
+        DEMO CARD
+      </div>
+    </div>
+
+    <div class="face back">
+      <div class="stripe"></div>
+
+      <div class="signature">
+        
+      </div>
+
+      <div class="cvv">
+        CVV: 000
+      </div>
+
+      <div class="demo">
+        
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<button onclick="flipCard()">
+  FLIP CARD
+</button>
+
+<script>
+function flipCard() {
+  document.getElementById("card")
+    .classList.toggle("flipped");
+}
+
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("./sw.js");
+}
+</script>
+
+</body>
+</html>
